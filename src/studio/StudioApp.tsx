@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import WorkbenchPage from '@/pages/WorkbenchPage'
 import { MobileUILab } from '@/mobile-ui'
-import './studio.css'
+import { ProductLaunchShowcase } from '@/site'
+import { useTheme } from '@/design-system'
+import './studio.scss'
 
-type StudioWorkspace = 'web3d' | 'mobile'
+type StudioWorkspace = 'web3d' | 'mobile' | 'launch'
 
 const WORKSPACES: Array<{
   id: StudioWorkspace
@@ -23,14 +25,25 @@ const WORKSPACES: Array<{
     eyebrow: 'LAYOUT & MOTION',
     icon: '▤',
   },
+  {
+    id: 'launch',
+    label: 'Product Launch',
+    eyebrow: 'SITE RECIPE',
+    icon: '◈',
+  },
 ]
 
+function isStudioWorkspace(value: string | null): value is StudioWorkspace {
+  return value === 'web3d' || value === 'mobile' || value === 'launch'
+}
+
 export function StudioApp() {
+  const { theme, toggleTheme } = useTheme()
   const [workspace, setWorkspace] = useState<StudioWorkspace>(() => {
     const requested = new URLSearchParams(window.location.search).get('workspace')
-    if (requested === 'mobile' || requested === 'web3d') return requested
+    if (isStudioWorkspace(requested)) return requested
     const stored = localStorage.getItem('web-lab-active-workspace')
-    return stored === 'mobile' ? 'mobile' : 'web3d'
+    return isStudioWorkspace(stored) ? stored : 'web3d'
   })
 
   useEffect(() => {
@@ -67,9 +80,19 @@ export function StudioApp() {
           <span className="studio-status-dot" />
           LOCAL MATERIAL LIBRARY
         </div>
+        <button
+          type="button"
+          className="studio-theme-toggle"
+          onClick={toggleTheme}
+          title="切换主题"
+        >
+          {theme === 'studio-dark' ? '☀ Light' : '☾ Dark'}
+        </button>
       </header>
       <div className="studio-content">
-        {workspace === 'web3d' ? <WorkbenchPage /> : <MobileUILab />}
+        {workspace === 'web3d' && <WorkbenchPage />}
+        {workspace === 'mobile' && <MobileUILab />}
+        {workspace === 'launch' && <ProductLaunchShowcase />}
       </div>
     </div>
   )

@@ -7,7 +7,7 @@ import {
   REFERENCE_LINKS,
 } from './data/platformTargets'
 import type { MobileWorkspaceTarget } from './types'
-import './styles/mobile-ui.css'
+import './styles/mobile-ui.scss'
 
 export function MobileUILab() {
   const [activeLayoutId, setActiveLayoutId] = useState(MOBILE_LAYOUTS[0].id)

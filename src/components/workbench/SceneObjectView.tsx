@@ -23,9 +23,13 @@ export function SceneObjectVisual({ data }: { data: SceneObjectData }) {
 export function TransformableSceneObject({
   data,
   colliding = false,
+  selectionColor = '#22d3ee',
+  collisionColor = '#f87171',
 }: {
   data: SceneObjectData
   colliding?: boolean
+  selectionColor?: string
+  collisionColor?: string
 }) {
   const groupRef = useRef<THREE.Group>(null)
   const selectedId = useWorkbenchStore((state) => state.selectedId)
@@ -82,7 +86,7 @@ export function TransformableSceneObject({
             args={[collisionDiameter * 0.52, collisionDiameter * 0.55, 64]}
           />
           <meshBasicMaterial
-            color={colliding ? '#f87171' : '#22d3ee'}
+            color={colliding ? collisionColor : selectionColor}
             transparent
             opacity={0.86}
             depthWrite={false}

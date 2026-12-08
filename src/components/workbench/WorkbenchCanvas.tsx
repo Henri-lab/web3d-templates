@@ -10,6 +10,7 @@ import {
 import * as THREE from 'three'
 import { useWorkbenchStore } from '@/stores'
 import type { LightingPreset, Measurement, Vec3 } from '@/types'
+import { useTheme, type ThemeTokens } from '@/design-system'
 import { CameraPresetRig, getCameraPreset } from '@/web3d/systems/camera'
 import { findCollisions, getCollidingIds } from '@/web3d/systems/collision'
 import { getLightingPreset, SceneLighting } from '@/web3d/systems/lighting'
@@ -19,9 +20,11 @@ import { TransformableSceneObject } from './SceneObjectView'
 function MeasurementLabel({
   measurement,
   index,
+  color,
 }: {
   measurement: Measurement
   index: number
+  color: string
 }) {
   const middle: Vec3 = [
     (measurement.start[0] + measurement.end[0]) / 2,
@@ -33,14 +36,14 @@ function MeasurementLabel({
     <group>
       <Line
         points={[measurement.start, measurement.end]}
-        color="#22d3ee"
+        color={color}
         lineWidth={2.5}
         dashed={false}
       />
       {[measurement.start, measurement.end].map((point, pointIndex) => (
         <mesh key={pointIndex} position={point}>
           <sphereGeometry args={[0.055, 14, 14]} />
-          <meshBasicMaterial color="#22d3ee" />
+          <meshBasicMaterial color={color} />
         </mesh>
       ))}
       <Html position={middle} center style={{ pointerEvents: 'none' }}>
@@ -52,7 +55,13 @@ function MeasurementLabel({
   )
 }
 
-function MeasurementLayer() {
+function MeasurementLayer({
+  accentColor,
+  warningColor,
+}: {
+  accentColor: string
+  warningColor: string
+}) {
   const measurements = useWorkbenchStore((state) => state.measurements)
   const pending = useWorkbenchStore((state) => state.pendingMeasurement)
 
@@ -63,12 +72,13 @@ function MeasurementLayer() {
           key={measurement.id}
           measurement={measurement}
           index={index}
+          color={accentColor}
         />
       ))}
       {pending && (
         <mesh position={pending}>
           <sphereGeometry args={[0.075, 16, 16]} />
-          <meshBasicMaterial color="#f59e0b" />
+          <meshBasicMaterial color={warningColor} />
         </mesh>
       )}
     </>
@@ -126,7 +136,13 @@ function FactoryFloor({ lighting }: { lighting: LightingPreset }) {
   )
 }
 
-function SceneContent({ collidingIds }: { collidingIds: Set<string> }) {
+function SceneContent({
+  collidingIds,
+  tokens,
+}: {
+  collidingIds: Set<string>
+  tokens: ThemeTokens
+}) {
   const objects = useWorkbenchStore((state) => state.objects)
   const lightingPresetId = useWorkbenchStore((state) => state.lightingPresetId)
   const cameraPresetId = useWorkbenchStore((state) => state.cameraPresetId)
@@ -144,14 +160,23 @@ function SceneContent({ collidingIds }: { collidingIds: Set<string> }) {
           key={object.id}
           data={object}
           colliding={collidingIds.has(object.id)}
+          selectionColor={tokens.color.accent.default}
+          collisionColor={tokens.color.status.danger}
         />
       ))}
-      <MeasurementLayer />
+      <MeasurementLayer
+        accentColor={tokens.color.accent.default}
+        warningColor={tokens.color.status.warning}
+      />
       <CameraPresetRig preset={camera} />
       <GizmoHelper alignment="bottom-right" margin={[76, 76]}>
         <GizmoViewport
-          axisColors={['#f87171', '#4ade80', '#38bdf8']}
-          labelColor="#e2e8f0"
+          axisColors={[
+            tokens.color.status.danger,
+            tokens.color.status.success,
+            tokens.color.status.info,
+          ]}
+          labelColor={tokens.color.text.primary}
         />
       </GizmoHelper>
     </MotionClockProvider>
@@ -162,6 +187,7 @@ export function WorkbenchCanvas() {
   const quality = useWorkbenchStore((state) => state.quality)
   const objects = useWorkbenchStore((state) => state.objects)
   const cameraPresetId = useWorkbenchStore((state) => state.cameraPresetId)
+  const { tokens } = useTheme()
   const selectObject = useWorkbenchStore((state) => state.selectObject)
   const camera = getCameraPreset(cameraPresetId)
   const collisions = findCollisions(objects)
@@ -182,7 +208,7 @@ export function WorkbenchCanvas() {
       }}
       onPointerMissed={() => selectObject(null)}
     >
-      <SceneContent collidingIds={collidingIds} />
+      <SceneContent collidingIds={collidingIds} tokens={tokens} />
     </Canvas>
   )
 }

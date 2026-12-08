@@ -6,6 +6,7 @@
 
 - **Web3D Workbench**：解耦的 Three.js 场景、对象、材质、灯光、相机、动作、碰撞和测量系统。
 - **Mobile UI Lab**：移动端布局、动效、设计 Token、跨端策略和外部设计参考库。
+- **Product Launch**：由 Hero、产品展示、特性、故事和 CTA 区块组合的商业站点配方。
 
 ## 当前能力
 
@@ -24,6 +25,12 @@
 - Mobile UI Lab 内置编辑感电商、金融仪表盘、杂志内容流和弹性引导四个高完成度页面。
 - 移动端动效素材库包含 Fade Rise、Stagger Grid、Shared Axis、Spring Sheet、Number Roll 和 Soft Parallax。
 - 提供 Web/PWA、小程序和 React Native 三条跨端路线评估。
+- 设计 Token 单一源自动生成 CSS Variables、SCSS 桥接变量和 TypeScript Theme Tokens。
+- 支持 `studio-dark` / `studio-light` 运行时主题切换，并持久化用户选择。
+- 声明式 Motion Plan、可注入 GSAP Adapter 和进入视口播放协议。
+- 可复用 SiteBlockRegistry、页面 Recipe 和首个产品发布行业样板。
+
+![Product Launch 页面预览](docs/previews/product-launch.png)
 
 ## 启动
 
@@ -78,6 +85,9 @@ core/          对象协议、模块协议、注册中心、场景生命周期
 
 ```text
 src/
+├── design-system/          # Token 源、生成物、ThemeProvider
+├── motion/                 # 声明式运动协议、Runtime 和 Adapter
+├── site/                   # 页面区块、PageRecipe 和组合协议
 ├── studio/                 # 两个一级工作区切换
 ├── mobile-ui/              # 移动端布局、动效和跨端研究
 ├── web3d/
@@ -129,6 +139,9 @@ npm run dev
 - [素材库规范](assets/README.md)
 - [Web3D 架构](docs/WEB3D_ARCHITECTURE.md)
 - [Mobile UI Lab](docs/MOBILE_UI_LAB.md)
+- [Design Token 系统](docs/DESIGN_TOKENS.md)
+- [官网生产线架构](docs/SITE_PRODUCTION_ARCHITECTURE.md)
+- [Pointer Look 模型追踪](docs/POINTER_LOOK.md)
 - [新增业务模块](docs/ADDING_A_MODULE.md)
 - [新增公共系统](docs/ADDING_A_SYSTEM.md)
 - [素材授权规则](docs/ASSET_LICENSING.md)

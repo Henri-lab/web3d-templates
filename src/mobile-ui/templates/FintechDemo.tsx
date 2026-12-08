@@ -1,9 +1,33 @@
-import { motion } from 'framer-motion'
+import { useMemo } from 'react'
+import {
+  useElementListMotionTarget,
+  useElementMotionTarget,
+  useUiMotion,
+  type UiMotionBindings,
+} from '@/motion'
 import type { MobileTemplateProps } from '../types'
+import {
+  FINTECH_MOTION_TARGETS,
+  fintechEntranceMotion,
+} from '../motions/fintechMotion'
 
 const bars = [38, 54, 46, 72, 62, 88, 76, 92, 68, 82, 58, 74]
 
 export function FintechDemo({ motionEnabled }: MobileTemplateProps) {
+  const balance = useElementMotionTarget<HTMLElement>()
+  const chartBars = useElementListMotionTarget<HTMLSpanElement>()
+  const actions = useElementListMotionTarget<HTMLButtonElement>()
+  const bindings = useMemo<UiMotionBindings>(
+    () => ({
+      [FINTECH_MOTION_TARGETS.balance]: balance.target,
+      [FINTECH_MOTION_TARGETS.chartBars]: chartBars.target,
+      [FINTECH_MOTION_TARGETS.actions]: actions.target,
+    }),
+    [actions.target, balance.target, chartBars.target],
+  )
+
+  useUiMotion(fintechEntranceMotion, bindings, { enabled: motionEnabled })
+
   return (
     <div className="mobile-page fintech-page">
       <header className="mobile-topbar fintech-topbar">
@@ -16,12 +40,7 @@ export function FintechDemo({ motionEnabled }: MobileTemplateProps) {
         </button>
       </header>
 
-      <motion.section
-        className="balance-card"
-        initial={motionEnabled ? { opacity: 0, y: 20 } : false}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: motionEnabled ? 0.55 : 0, ease: 'easeOut' }}
-      >
+      <section ref={balance.ref} className="balance-card">
         <div className="balance-card-head">
           <span>Total balance</span>
           <span className="balance-live">LIVE</span>
@@ -31,7 +50,7 @@ export function FintechDemo({ motionEnabled }: MobileTemplateProps) {
           <span>+12.8%</span> this month
         </p>
         <div className="balance-glow" />
-      </motion.section>
+      </section>
 
       <section className="chart-card">
         <div className="mobile-section-head">
@@ -43,15 +62,9 @@ export function FintechDemo({ motionEnabled }: MobileTemplateProps) {
         </div>
         <div className="fintech-chart">
           {bars.map((height, index) => (
-            <motion.span
+            <span
               key={index}
-              initial={motionEnabled ? { scaleY: 0 } : false}
-              animate={{ scaleY: 1 }}
-              transition={{
-                duration: motionEnabled ? 0.45 : 0,
-                delay: motionEnabled ? index * 0.035 : 0,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              ref={chartBars.bind(index)}
               style={{ height: `${height}%` }}
               className={index === 7 ? 'chart-bar-active' : ''}
             />
@@ -65,16 +78,14 @@ export function FintechDemo({ motionEnabled }: MobileTemplateProps) {
           ['↓', 'Request'],
           ['＋', 'Add'],
         ].map(([icon, label], index) => (
-          <motion.button
+          <button
             type="button"
             key={label}
-            initial={motionEnabled ? { opacity: 0, y: 12 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: motionEnabled ? 0.15 + index * 0.06 : 0 }}
+            ref={actions.bind(index)}
           >
             <span>{icon}</span>
             {label}
-          </motion.button>
+          </button>
         ))}
       </div>
 

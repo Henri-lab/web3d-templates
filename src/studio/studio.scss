@@ -1,10 +1,12 @@
+@use '../design-system/generated/tokens' as t;
+
 .studio-root {
   display: grid;
   grid-template-rows: 38px minmax(0, 1fr);
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background: #080a10;
+  background: t.$ds-color-bg-app;
 }
 
 .studio-nav {
@@ -13,8 +15,8 @@
   align-items: center;
   gap: 16px;
   padding: 0 11px;
-  border-bottom: 1px solid #1e222c;
-  background: #090b11;
+  border-bottom: 1px solid t.$ds-color-border-subtle;
+  background: t.$ds-color-bg-panel-muted;
 }
 
 .studio-brand {
@@ -22,8 +24,8 @@
   align-items: center;
   gap: 7px;
   min-width: 166px;
-  color: #656d7b;
-  font-family: "SFMono-Regular", Consolas, monospace;
+  color: t.$ds-color-text-muted;
+  font-family: t.$ds-p-font-mono;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -34,9 +36,9 @@
   width: 22px;
   height: 22px;
   place-items: center;
-  border: 1px solid #3f4552;
+  border: 1px solid t.$ds-color-border-strong;
   border-radius: 6px;
-  color: #a5b4fc;
+  color: t.$ds-color-text-accent;
   font-size: 7px;
   letter-spacing: -0.02em;
 }
@@ -55,19 +57,19 @@
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
-  color: #666e7c;
+  color: t.$ds-color-text-muted;
   cursor: pointer;
 }
 
 .studio-workspaces button:hover {
-  background: #10131b;
-  color: #d4d4d8;
+  background: t.$ds-color-bg-hover;
+  color: t.$ds-color-text-primary;
 }
 
 .studio-workspaces .studio-workspace-active {
-  border-bottom-color: #818cf8;
-  background: #0e1119;
-  color: #eef2ff;
+  border-bottom-color: t.$ds-color-accent-default;
+  background: t.$ds-color-bg-active;
+  color: t.$ds-color-text-primary;
 }
 
 .studio-workspace-copy {
@@ -84,7 +86,7 @@
 }
 
 .studio-workspace-copy small {
-  color: #4f5664;
+  color: t.$ds-color-text-faint;
   font-size: 6px;
   letter-spacing: 0.08em;
 }
@@ -94,8 +96,8 @@
   align-items: center;
   gap: 6px;
   margin-left: auto;
-  color: #4e5664;
-  font-family: "SFMono-Regular", Consolas, monospace;
+  color: t.$ds-color-text-faint;
+  font-family: t.$ds-p-font-mono;
   font-size: 7px;
   letter-spacing: 0.08em;
 }
@@ -104,8 +106,24 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #4ade80;
+  background: t.$ds-color-status-success;
   box-shadow: 0 0 7px rgba(74, 222, 128, 0.65);
+}
+
+.studio-theme-toggle {
+  padding: 5px 9px;
+  border: 1px solid t.$ds-color-border-default;
+  border-radius: 999px;
+  background: t.$ds-color-bg-elevated;
+  color: t.$ds-color-text-secondary;
+  font-family: t.$ds-p-font-mono;
+  font-size: 7px;
+  cursor: pointer;
+}
+
+.studio-theme-toggle:hover {
+  border-color: t.$ds-color-border-accent;
+  color: t.$ds-color-text-accent;
 }
 
 .studio-content {

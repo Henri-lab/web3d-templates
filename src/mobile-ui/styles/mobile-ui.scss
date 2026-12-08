@@ -1,3 +1,5 @@
+@use '../../design-system/generated/tokens' as t;
+
 .mobile-lab {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -7,8 +9,8 @@
   overflow: hidden;
   background:
     radial-gradient(circle at 50% 5%, rgba(129, 140, 248, 0.12), transparent 35rem),
-    #0a0c12;
-  color: #e5e7eb;
+    t.$ds-color-bg-app;
+  color: t.$ds-color-text-primary;
 }
 
 .mobile-lab-header {
@@ -19,14 +21,14 @@
   gap: 20px;
   min-height: 70px;
   padding: 12px 18px;
-  border-bottom: 1px solid #22252f;
-  background: rgba(10, 12, 18, 0.95);
+  border-bottom: 1px solid t.$ds-color-border-subtle;
+  background: t.$ds-color-bg-toolbar;
   backdrop-filter: blur(18px);
 }
 
 .mobile-lab-eyebrow {
   margin-bottom: 2px;
-  color: #71717a;
+  color: t.$ds-color-text-muted;
   font-family: "SFMono-Regular", Consolas, monospace;
   font-size: 8px;
   font-weight: 700;
@@ -35,7 +37,7 @@
 
 .mobile-lab-header h1 {
   margin: 0;
-  color: #f8fafc;
+  color: t.$ds-color-text-primary;
   font-size: 15px;
   font-weight: 650;
   letter-spacing: -0.02em;
@@ -46,9 +48,9 @@
   display: flex;
   gap: 4px;
   padding: 3px;
-  border: 1px solid #272b36;
+  border: 1px solid t.$ds-color-border-default;
   border-radius: 9px;
-  background: #0f121a;
+  background: t.$ds-color-bg-elevated;
 }
 
 .platform-switch button,
@@ -57,7 +59,7 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #7b8393;
+  color: t.$ds-color-text-muted;
   font-size: 9px;
   font-weight: 650;
   cursor: pointer;
@@ -65,13 +67,13 @@
 
 .platform-switch button:hover,
 .mobile-lab-actions button:hover {
-  color: #f4f4f5;
+  color: t.$ds-color-text-primary;
 }
 
 .platform-switch-active,
 .mobile-lab-actions .is-active {
-  background: #262a35;
-  color: #f4f4f5;
+  background: t.$ds-color-bg-active;
+  color: t.$ds-color-text-primary;
 }
 
 .mobile-lab-body {
@@ -84,15 +86,15 @@
   min-height: 0;
   overflow-y: auto;
   padding: 15px;
-  background: rgba(12, 14, 21, 0.95);
+  background: t.$ds-color-bg-panel;
 }
 
 .layout-panel {
-  border-right: 1px solid #20232d;
+  border-right: 1px solid t.$ds-color-border-subtle;
 }
 
 .motion-panel {
-  border-left: 1px solid #20232d;
+  border-left: 1px solid t.$ds-color-border-subtle;
 }
 
 .mobile-panel-heading {
