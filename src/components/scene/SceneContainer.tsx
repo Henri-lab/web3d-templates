@@ -2,7 +2,6 @@ import { Suspense, useRef, useEffect } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls, Preload, AdaptiveDpr, AdaptiveEvents } from '@react-three/drei'
 import * as THREE from 'three'
-import { useSceneStore, useSettingsStore } from '@/stores'
 
 interface SceneContainerProps {
   children: React.ReactNode
@@ -10,27 +9,7 @@ interface SceneContainerProps {
   orbitControls?: boolean
   shadows?: boolean
   onCreated?: () => void
-}
-
-function SceneSetup() {
-  const { scene, gl, camera } = useThree()
-  const setScene = useSceneStore((s) => s.setScene)
-  const setCamera = useSceneStore((s) => s.setCamera)
-  const setRenderer = useSceneStore((s) => s.setRenderer)
-
-  useEffect(() => {
-    setScene(scene)
-    setCamera(camera as THREE.PerspectiveCamera)
-    setRenderer(gl)
-
-    return () => {
-      setScene(null)
-      setCamera(null)
-      setRenderer(null)
-    }
-  }, [scene, gl, camera, setScene, setCamera, setRenderer])
-
-  return null
+  quality?: 'low' | 'medium' | 'high'
 }
 
 function LoadingFallback() {
@@ -48,10 +27,9 @@ export function SceneContainer({
   orbitControls = true,
   shadows = true,
   onCreated,
+  quality = 'high',
 }: SceneContainerProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const settings = useSettingsStore((s) => s.settings)
-  const quality = useSceneStore((s) => s.quality)
 
   const qualityConfig = {
     low: { dpr: [0.5, 1] as [number, number], antialias: false },
@@ -79,7 +57,6 @@ export function SceneContainer({
         }}
         onCreated={onCreated}
       >
-        <SceneSetup />
         <AdaptiveDpr pixelated />
         <AdaptiveEvents />
 

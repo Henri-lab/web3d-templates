@@ -1,321 +1,145 @@
----
-id: project-root
-title: 历史故事学习展示网站 - Markdown 工程
-version: 2.1.0
-status: published
-layer: core
-created: 2024-01-01
-updated: 2024-01-05
-author: History3D Team
-tags: [history, 3d, react, threejs, gsap]
----
+# Web Lab Studio
 
-# 历史故事学习展示网站
+面向 Three.js 场景和现代移动端页面的研发工作台。目标是在接到“智能工厂、机械展示、数字孪生、移动端产品、互动营销”等需求时，快速组合已有系统、素材和动效，而不是每次从空白项目搭建。
 
-> 沉浸式 3D 历史学习平台 - Markdown 工程文档
+## 工作区
 
-| 属性 | 值 |
-|------|------|
-| 技术栈 | React + Vite + Three.js + GSAP |
-| 可选后端 | NestJS 全栈 |
-| 架构 | 六层解耦 + 插件化扩展 |
+- **Web3D Workbench**：解耦的 Three.js 场景、对象、材质、灯光、相机、动作、碰撞和测量系统。
+- **Mobile UI Lab**：移动端布局、动效、设计 Token、跨端策略和外部设计参考库。
 
----
+## 当前能力
 
-## 项目愿景
+- 智能工厂示例场景，内置可动画的桥式起重机、输送带、加工设备和托盘。
+- 可插拔场景模块：智能工厂和产品展示模块通过同一协议切换。
+- 场景对象库：起重机、输送带、设备、托盘和基础几何体。
+- 选择、移动、旋转、缩放与网格吸附。
+- PBR 材质预设、颜色、金属度、粗糙度和透明度编辑。
+- 厂房、棚拍、黄昏和中性灯光预设。
+- 等轴、正面、俯视和近景相机预设。
+- 基于旋转 AABB 的对象碰撞诊断和视口冲突标记。
+- 地面双点测距，显示实时距离标签并记录测量历史。
+- 播放/暂停机械动画，支持对象速度与全局速度。
+- 场景 JSON 导入/导出，并自动保存到浏览器本地。
+- 视角控制、坐标轴 Gizmo、网格与渲染质量切换。
+- Mobile UI Lab 内置编辑感电商、金融仪表盘、杂志内容流和弹性引导四个高完成度页面。
+- 移动端动效素材库包含 Fade Rise、Stagger Grid、Shared Axis、Spring Sheet、Number Roll 和 Soft Parallax。
+- 提供 Web/PWA、小程序和 React Native 三条跨端路线评估。
 
-创建一个**沉浸式 3D 历史学习平台**，通过分层架构实现：
+## 启动
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                    🎬 酷炫历史故事学习展示网站                         │
-├─────────────────────────────────────────────────────────────────────┤
-│  ✨ 电影级视觉体验    │  📚 模块化内容系统   │  🎨 Figma 设计驱动     │
-│  🔄 声明式业务流程    │  🔌 插件化扩展       │  ⚡ 丝滑 GSAP 动效     │
-└─────────────────────────────────────────────────────────────────────┘
+```bash
+npm install
+npm run dev
 ```
 
----
+打开 `http://localhost:5173`。
 
-## 目录结构
+## 线上地址
 
-```
-web3d-templates/
-│
-├── README.md                             # 本文件 - 项目入口
-├── DOCUMENT-PROTOCOL.md                  # 文档协议规范
-│
-├── layers/                               # 【六层架构文档】
-│   ├── 01-infrastructure/                # Layer 1: 基础设施层
-│   │   └── README.md
-│   ├── 02-code/                          # Layer 2: 代码层
-│   │   └── README.md
-│   ├── 03-content/                       # Layer 3: 内容层
-│   │   └── README.md
-│   ├── 04-business/                      # Layer 4: 业务逻辑层
-│   │   ├── README.md
-│   │   └── flowcharts/
-│   │       └── page-lifecycle.md
-│   ├── 05-animation/                     # Layer 5: 动效层
-│   │   └── README.md
-│   └── 06-ui-design/                     # Layer 6: UI/美术层
-│       └── README.md
-│
-├── history-dsl/                          # 【历史 DSL 系统】
-│   ├── README.md
-│   ├── syntax/
-│   │   ├── DSL-SYNTAX.md
-│   │   └── CONTENT-ORGANIZATION.md
-│   ├── parser/
-│   │   └── PARSER-ARCHITECTURE.md
-│   └── examples/
-│       └── 01-qin-unification.story.md
-│
-└── plugins/                              # 【插件系统】
-    └── README.md
+`https://realonly.fun/lab/`
+
+更新生产环境：
+
+```bash
+npm run deploy:server
 ```
 
----
+部署说明见 [deploy/README.md](deploy/README.md)。
 
-## 六层架构概览
+## 架构
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        📱 用户界面                                    │
-└─────────────────────────────────────────────────────────────────────┘
-                                  ↑
-┌─────────────────────────────────────────────────────────────────────┐
-│  Layer 6: 🎨 UI/美术层                                               │
-│  ├── Figma 设计稿 → 设计 Token → 组件样式                             │
-│  └── 输入: Figma 文件  输出: CSS Variables / Tailwind Config         │
-└─────────────────────────────────────────────────────────────────────┘
-                                  ↑
-┌─────────────────────────────────────────────────────────────────────┐
-│  Layer 5: 🎬 动效层                                                  │
-│  ├── GSAP 时间轴 → Three.js 特效 → 转场系统                           │
-│  └── 输入: 动效配置  输出: 丝滑动画效果                                │
-└─────────────────────────────────────────────────────────────────────┘
-                                  ↑
-┌─────────────────────────────────────────────────────────────────────┐
-│  Layer 4: 🔄 业务逻辑层                                              │
-│  ├── 状态机 → 用户流程 → 进度追踪 → 成就系统                           │
-│  └── 输入: 用户操作  输出: 状态变化 + 业务事件                         │
-└─────────────────────────────────────────────────────────────────────┘
-                                  ↑
-┌─────────────────────────────────────────────────────────────────────┐
-│  Layer 3: 📖 内容层                                                  │
-│  ├── 历史故事 DSL → 故事包 → 资源索引                                 │
-│  └── 输入: .story.md 文件  输出: 场景配置 JSON                        │
-└─────────────────────────────────────────────────────────────────────┘
-                                  ↑
-┌─────────────────────────────────────────────────────────────────────┐
-│  Layer 2: 💻 代码层                                                  │
-│  ├── React 组件 → Three.js 场景 → Zustand 状态                       │
-│  └── 输入: 配置 JSON  输出: 可渲染组件                                │
-└─────────────────────────────────────────────────────────────────────┘
-                                  ↑
-┌─────────────────────────────────────────────────────────────────────┐
-│  Layer 1: 🔧 基础设施层                                              │
-│  ├── Vite 构建 → CI/CD → 性能监控                                    │
-│  └── 输入: 源代码  输出: 优化的生产构建                                │
-└─────────────────────────────────────────────────────────────────────┘
+```text
+modules/       行业模块：智能工厂、产品展示、未来客户场景
+    ↓
+systems/       公共能力：灯光、材质、相机、动作、碰撞、测量
+    ↓
+core/          对象协议、模块协议、注册中心、场景生命周期
 ```
 
----
+智能工厂不是公共系统的一部分，只是 `src/modules/smart-factory` 下的一个可拔插模块。工作台只认识 `SceneModuleDefinition` 和 `ObjectDefinition` 协议。
 
-## 🔗 层间数据流
+完整约束见 [Web3D 架构](docs/WEB3D_ARCHITECTURE.md)。
 
-```mermaid
-graph TD
-    subgraph "用户交互"
-        A[用户点击/滚动/手势]
-    end
+## 快捷键
 
-    subgraph "Layer 4: 业务逻辑层"
-        B[状态机接收事件]
-        C[计算下一状态]
-        D[触发业务动作]
-    end
+| 按键 | 功能 |
+| --- | --- |
+| `Q` | 选择 |
+| `W` | 移动 |
+| `E` | 旋转 |
+| `R` | 缩放 |
+| `M` | 测距 |
+| `Space` | 播放/暂停 |
+| `Cmd/Ctrl + D` | 复制选中对象 |
+| `Delete` | 删除选中对象 |
+| `Esc` | 取消选择 |
 
-    subgraph "Layer 5: 动效层"
-        E[GSAP 时间轴]
-        F[Three.js 动画]
-        G[转场控制器]
-    end
+## 目录
 
-    subgraph "Layer 3: 内容层"
-        H[DSL 解析器]
-        I[故事数据]
-        J[资源加载器]
-    end
-
-    subgraph "Layer 2: 代码层"
-        K[React 组件]
-        L[Three.js 场景]
-        M[Zustand Store]
-    end
-
-    subgraph "Layer 6: UI/美术层"
-        N[设计 Token]
-        O[主题样式]
-    end
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
-    D --> H
-    H --> I
-    I --> J
-    J --> K
-    K --> L
-    L --> M
-    N --> K
-    O --> K
-    G --> L
+```text
+src/
+├── studio/                 # 两个一级工作区切换
+├── mobile-ui/              # 移动端布局、动效和跨端研究
+├── web3d/
+│   ├── core/               # 对象/模块协议与注册中心
+│   ├── systems/            # 灯光、材质、相机、动作、碰撞、测量
+│   └── objects/            # 内置基础几何对象
+├── modules/
+│   ├── smart-factory/      # 智能工厂业务模块
+│   └── product-showcase/   # 非工厂模块，验证可插拔性
+├── components/workbench/   # 工作台 UI、视口与检查器
+├── components/lab/         # 几何体、材质、Shader、模型实验
+├── components/effects/     # 粒子和后处理
+├── components/scene/       # 通用 Three.js 场景组件
+├── components/ui/          # 通用 UI
+├── stores/                 # 场景状态、测量、材质和动画
+├── animations/             # GSAP 动画工具
+├── types/                  # 场景对象和工作区类型
+assets/                     # 可复用素材与授权清单
+templates/                  # 场景构件索引
+docs/                       # 客户项目工作流
+scripts/                    # 客户项目脚手架
 ```
 
----
+## 新增模块
 
-## 📖 各层详细说明
+新任务按以下流程接入：
 
-### Layer 1: 基础设施层 (Infrastructure)
+1. 运行 `npm run create:module -- <module-name>`。
+2. 用 `defineObject()` 注册行业对象及默认碰撞、材质、动作参数。
+3. 用 `createScene()` 组合模块对象与内置公共对象。
+4. 工作台通过约定自动发现模块，无需修改公共注册文件。
+5. 自动获得模块入口、隔离对象库、灯光、相机、碰撞和测量能力。
 
-| 文档 | 职责 | 状态 |
-|------|------|------|
-| `PROJECT-SCAFFOLD.md` | 项目初始化脚手架 | 待创建 |
-| `BUILD-CONFIG.md` | Vite 构建优化配置 | 待创建 |
-| `DEPLOYMENT.md` | Vercel/Docker 部署 | 待创建 |
-| `MONITORING.md` | 性能监控集成 | 待创建 |
+详细示例见 [新增业务模块](docs/ADDING_A_MODULE.md) 和 [新增公共系统](docs/ADDING_A_SYSTEM.md)。
 
-### Layer 2: 代码层 (Code)
+## 创建客户项目
 
-| 文档 | 职责 | 状态 |
-|------|------|------|
-| `README.md` | 代码层概述 | ✅ 已完成 |
-| `REACT-TEMPLATES.md` | React 组件模板 | 待创建 |
-| `THREEJS-COMPONENTS.md` | Three.js 组件封装 | 待创建 |
-| `STATE-MANAGEMENT.md` | Zustand 状态设计 | 待创建 |
-| `API-SPECIFICATION.md` | TypeScript 接口 | 待创建 |
-
-### Layer 3: 内容层 (Content)
-
-| 文档 | 职责 | 状态 |
-|------|------|------|
-| `STORY-DSL.md` | 故事 DSL 语法 | 待创建 |
-| `STORY-PACKAGE.md` | 故事包规范 | 待创建 |
-| `ASSET-MANAGEMENT.md` | 资源管理系统 | 待创建 |
-| `LOCALIZATION.md` | 多语言支持 | 待创建 |
-
-### Layer 4: 业务逻辑层 (Business Logic)
-
-| 文档 | 职责 | 状态 |
-|------|------|------|
-| `STATE-MACHINE.md` | 页面状态机设计 | 待创建 |
-| `USER-FLOW.md` | 用户流程图 | 待创建 |
-| `PROGRESS-SYSTEM.md` | 学习进度系统 | 待创建 |
-| `ACHIEVEMENT-SYSTEM.md` | 成就徽章系统 | 待创建 |
-
-### Layer 5: 动效层 (Animation)
-
-| 文档 | 职责 | 状态 |
-|------|------|------|
-| `GSAP-TEMPLATES.md` | GSAP 动画模板库 | 待创建 |
-| `THREEJS-EFFECTS.md` | Three.js 视觉特效 | 待创建 |
-| `TRANSITIONS.md` | 页面/场景转场 | 待创建 |
-| `MICRO-INTERACTIONS.md` | 微交互动画 | 待创建 |
-
-### Layer 6: UI/美术层 (UI Design)
-
-| 文档 | 职责 | 状态 |
-|------|------|------|
-| `FIGMA-WORKFLOW.md` | Figma 设计稿工作流 | 待创建 |
-| `DESIGN-TOKENS.md` | 设计 Token 系统 | 待创建 |
-| `COMPONENT-SPECS.md` | 组件视觉规范 | 待创建 |
-| `RESPONSIVE-RULES.md` | 响应式适配规则 | 待创建 |
-
----
-
-## 快速导航
-
-### 我想了解...
-
-| 需求 | 阅读文档 |
-|------|----------|
-| 如何创建历史故事 | [history-dsl/README.md](history-dsl/README.md) |
-| 代码组件模板 | [layers/02-code/README.md](layers/02-code/README.md) |
-| 动画效果实现 | [layers/05-animation/README.md](layers/05-animation/README.md) |
-| Figma 设计对接 | [layers/06-ui-design/README.md](layers/06-ui-design/README.md) |
-| 业务流程设计 | [layers/04-business/README.md](layers/04-business/README.md) |
-| 插件开发 | [plugins/README.md](plugins/README.md) |
-
-### 我想开发...
-
-| 任务 | 参考文档 |
-|------|----------|
-| 新的历史故事 | `history-dsl/syntax/DSL-SYNTAX.md` |
-| 新的 3D 组件 | `layers/02-code/README.md` |
-| 新的动画效果 | `layers/05-animation/README.md` |
-| 新的 UI 主题 | `layers/06-ui-design/README.md` |
-| 新的插件 | `plugins/README.md` |
-
----
-
-## 检查清单
-
-### 开始新项目时
-
-- [ ] 阅读本文件了解整体结构
-- [ ] 根据需求选择相关层级文档深入阅读
-- [ ] 参考 `history-dsl/examples/` 中的示例
-
-### 创建新历史故事时
-
-- [ ] 阅读 `history-dsl/syntax/DSL-SYNTAX.md`
-- [ ] 参考 `history-dsl/examples/` 中的示例
-- [ ] 准备 3D 资源并优化
-
-### 开发新功能时
-
-- [ ] 确定功能属于哪一层
-- [ ] 阅读该层的 README.md
-- [ ] 遵循 `DOCUMENT-PROTOCOL.md` 文档规范
-
----
-
-## 技术栈速查
-
-### 前端核心
-
-```json
-{
-  "react": "^18.2.0",
-  "three": "^0.160.0",
-  "@react-three/fiber": "^8.15.0",
-  "@react-three/drei": "^9.92.0",
-  "gsap": "^3.12.0",
-  "zustand": "^4.4.0",
-  "vite": "^5.0.0",
-  "typescript": "^5.3.0"
-}
+```bash
+npm run create:client -- smart-factory-demo
+cd projects/smart-factory-demo
+npm install
+npm run dev
 ```
 
-### 可选后端 (NestJS)
+客户项目默认不进入素材库 Git 仓库。通用组件成熟后再回流到 `src/components/`，通用素材回流到 `assets/`。
 
-```json
-{
-  "@nestjs/core": "^10.0.0",
-  "@nestjs/platform-express": "^10.0.0",
-  "prisma": "^5.0.0"
-}
-```
+## 素材与验收
 
----
+- [素材库规范](assets/README.md)
+- [Web3D 架构](docs/WEB3D_ARCHITECTURE.md)
+- [Mobile UI Lab](docs/MOBILE_UI_LAB.md)
+- [新增业务模块](docs/ADDING_A_MODULE.md)
+- [新增公共系统](docs/ADDING_A_SYSTEM.md)
+- [素材授权规则](docs/ASSET_LICENSING.md)
+- [客户项目工作流](docs/CLIENT_WORKFLOW.md)
+- [场景构件说明](templates/README.md)
 
-## 相关文档
+## 下一步扩展
 
-- [DOCUMENT-PROTOCOL.md](DOCUMENT-PROTOCOL.md) - 文档协议规范
-- [history-dsl/README.md](history-dsl/README.md) - 历史 DSL 系统
-- [plugins/README.md](plugins/README.md) - 插件系统
+- GLTF 模型拖拽导入和材质槽检查。
+- 点到点、点到面和包围盒尺寸测量。
+- 对象路径关键帧与起重机吊运任务编辑器。
+- 对象组合、预制体和软链接实例。
+- Web Workers / GLTF 压缩与资源体积审计。
+- Playwright 场景截图回归和性能门禁。

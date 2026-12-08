@@ -70,9 +70,9 @@ export function LoadingScreen({
         transition={{ delay: 0.2 }}
       >
         <h1 className="text-4xl font-bold text-white mb-2 font-primary">
-          历史故事学习平台
+          3D Scene Workbench
         </h1>
-        <p className="text-neutral-400">沉浸式3D历史学习体验</p>
+        <p className="text-neutral-400">准备 Three.js 场景工作区</p>
       </motion.div>
 
       {/* 加载动画 */}

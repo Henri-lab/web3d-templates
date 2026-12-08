@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "stone-floor-pbr",
+      "type": "texture",
+      "path": "textures/stone-floor/baseColor.webp",
+      "source": "https://example.com/source",
+      "license": "Commercial",
+      "attribution": "Example Studio",
+      "tags": ["stone", "floor", "pbr"]
+    }
+  ]
+}

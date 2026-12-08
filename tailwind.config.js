@@ -1,6 +1,4 @@
 /** @type {import('tailwindcss').Config} */
-import { tokens } from './src/styles/tokens'
-
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: ['class', '[data-theme="dark"]'],
@@ -8,16 +6,16 @@ export default {
     extend: {
       colors: {
         primary: {
-          50: '#fff9e6',
-          100: '#ffedb3',
-          200: '#ffe180',
-          300: '#ffd54d',
-          400: '#ffc91a',
-          500: '#e6b000',
-          600: '#b38900',
-          700: '#806200',
-          800: '#4d3b00',
-          900: '#1a1400',
+          50: '#ecfeff',
+          100: '#cffafe',
+          200: '#a5f3fc',
+          300: '#67e8f9',
+          400: '#22d3ee',
+          500: '#06b6d4',
+          600: '#0891b2',
+          700: '#0e7490',
+          800: '#155e75',
+          900: '#164e63',
         },
         success: '#22c55e',
         warning: '#f59e0b',
@@ -37,19 +35,11 @@ export default {
           900: '#18181b',
           1000: '#000000',
         },
-        historical: {
-          qin: '#8B4513',
-          han: '#DC143C',
-          tang: '#FFD700',
-          song: '#4682B4',
-          ming: '#006400',
-          qing: '#4B0082',
-        },
       },
       fontFamily: {
-        primary: ['"Noto Serif SC"', '"Songti SC"', 'serif'],
-        secondary: ['"Noto Sans SC"', '"PingFang SC"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        primary: ['Inter', '"PingFang SC"', 'sans-serif'],
+        secondary: ['Inter', '"PingFang SC"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', '"SFMono-Regular"', 'monospace'],
       },
       spacing: {
         18: '4.5rem',
@@ -59,8 +49,8 @@ export default {
         '4xl': '2rem',
       },
       boxShadow: {
-        glow: '0 0 20px rgba(255, 200, 100, 0.5)',
-        'glow-lg': '0 0 40px rgba(255, 200, 100, 0.6)',
+        glow: '0 0 20px rgba(34, 211, 238, 0.28)',
+        'glow-lg': '0 0 40px rgba(34, 211, 238, 0.34)',
       },
       transitionDuration: {
         fast: '150ms',
@@ -96,8 +86,8 @@ export default {
           '50%': { transform: 'translateY(-10px)' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 10px rgba(255, 200, 100, 0.3)' },
-          '100%': { boxShadow: '0 0 30px rgba(255, 200, 100, 0.6)' },
+          '0%': { boxShadow: '0 0 10px rgba(34, 211, 238, 0.2)' },
+          '100%': { boxShadow: '0 0 30px rgba(34, 211, 238, 0.4)' },
         },
       },
     },

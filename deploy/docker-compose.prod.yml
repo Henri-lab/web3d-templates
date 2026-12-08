@@ -1,0 +1,20 @@
+name: web-lab
+
+services:
+  web-lab-web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: web-lab-studio:latest
+    restart: always
+    expose:
+      - "80"
+    networks:
+      edge:
+        aliases:
+          - web-lab-web
+    mem_limit: 128m
+
+networks:
+  edge:
+    external: true

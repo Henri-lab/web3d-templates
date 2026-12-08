@@ -1,9 +1,8 @@
 import { useRef, useEffect, useState } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { useGLTF, Html } from '@react-three/drei'
 import * as THREE from 'three'
 import gsap from 'gsap'
-import { useStoryStore } from '@/stores'
 
 interface GLTFModelProps {
   url: string
@@ -40,9 +39,6 @@ export function GLTFModel({
   const { scene } = useGLTF(url)
   const [hovered, setHovered] = useState(false)
   const [loading, setLoading] = useState(true)
-
-  const selectObject = useStoryStore((s) => s.selectObject)
-  const setHoveredObject = useStoryStore((s) => s.setHoveredObject)
 
   // 克隆场景以避免共享引用问题
   const clonedScene = scene.clone()
@@ -90,25 +86,23 @@ export function GLTFModel({
     }
   }, [hovered, scale, interactable])
 
-  const handlePointerOver = (e: THREE.Event) => {
+  const handlePointerOver = (e: ThreeEvent<PointerEvent>) => {
     if (!interactable) return
     e.stopPropagation()
     setHovered(true)
-    setHoveredObject(name || url)
     onHover?.(true)
     document.body.style.cursor = 'pointer'
   }
 
-  const handlePointerOut = (e: THREE.Event) => {
+  const handlePointerOut = (e: ThreeEvent<PointerEvent>) => {
     if (!interactable) return
     e.stopPropagation()
     setHovered(false)
-    setHoveredObject(null)
     onHover?.(false)
     document.body.style.cursor = 'default'
   }
 
-  const handleClick = (e: THREE.Event) => {
+  const handleClick = (e: ThreeEvent<MouseEvent>) => {
     if (!interactable) return
     e.stopPropagation()
     onClick?.()

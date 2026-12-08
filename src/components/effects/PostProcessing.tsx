@@ -9,9 +9,9 @@ import {
 } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
 import * as THREE from 'three'
-import { useSceneStore } from '@/stores'
 
 interface PostProcessingProps {
+  quality?: 'low' | 'medium' | 'high'
   bloom?: boolean
   bloomIntensity?: number
   bloomThreshold?: number
@@ -27,6 +27,7 @@ interface PostProcessingProps {
 }
 
 export function PostProcessing({
+  quality = 'high',
   bloom = true,
   bloomIntensity = 0.5,
   bloomThreshold = 0.8,
@@ -40,38 +41,40 @@ export function PostProcessing({
   focalLength = 0.02,
   bokehScale = 2,
 }: PostProcessingProps) {
-  const quality = useSceneStore((s) => s.quality)
-
   // 低质量模式下禁用后处理
   if (quality === 'low') return null
 
   return (
     <EffectComposer>
-      {bloom && (
-        <Bloom
-          intensity={bloomIntensity}
-          luminanceThreshold={bloomThreshold}
-          luminanceSmoothing={0.9}
-          blendFunction={BlendFunction.ADD}
-        />
-      )}
+      <>
+        {bloom && (
+          <Bloom
+            intensity={bloomIntensity}
+            luminanceThreshold={bloomThreshold}
+            luminanceSmoothing={0.9}
+            blendFunction={BlendFunction.ADD}
+          />
+        )}
 
-      {vignette && <Vignette offset={vignetteOffset} darkness={vignetteDarkness} />}
+        {vignette && <Vignette offset={vignetteOffset} darkness={vignetteDarkness} />}
 
-      {chromaticAberration && (
-        <ChromaticAberration
-          offset={new THREE.Vector2(chromaticOffset, chromaticOffset)}
-          blendFunction={BlendFunction.NORMAL}
-        />
-      )}
+        {chromaticAberration && (
+          <ChromaticAberration
+            offset={new THREE.Vector2(chromaticOffset, chromaticOffset)}
+            blendFunction={BlendFunction.NORMAL}
+            radialModulation={false}
+            modulationOffset={0}
+          />
+        )}
 
-      {depthOfField && (
-        <DepthOfField
-          focusDistance={focusDistance}
-          focalLength={focalLength}
-          bokehScale={bokehScale}
-        />
-      )}
+        {depthOfField && (
+          <DepthOfField
+            focusDistance={focusDistance}
+            focalLength={focalLength}
+            bokehScale={bokehScale}
+          />
+        )}
+      </>
     </EffectComposer>
   )
 }

@@ -2,16 +2,16 @@
 export const tokens = {
   colors: {
     primary: {
-      50: '#fff9e6',
-      100: '#ffedb3',
-      200: '#ffe180',
-      300: '#ffd54d',
-      400: '#ffc91a',
-      500: '#e6b000',
-      600: '#b38900',
-      700: '#806200',
-      800: '#4d3b00',
-      900: '#1a1400',
+      50: '#ecfeff',
+      100: '#cffafe',
+      200: '#a5f3fc',
+      300: '#67e8f9',
+      400: '#22d3ee',
+      500: '#06b6d4',
+      600: '#0891b2',
+      700: '#0e7490',
+      800: '#155e75',
+      900: '#164e63',
     },
     semantic: {
       success: '#22c55e',
@@ -33,20 +33,12 @@ export const tokens = {
       900: '#18181b',
       1000: '#000000',
     },
-    historical: {
-      qin: '#8B4513',
-      han: '#DC143C',
-      tang: '#FFD700',
-      song: '#4682B4',
-      ming: '#006400',
-      qing: '#4B0082',
-    },
   },
   typography: {
     fontFamily: {
-      primary: '"Noto Serif SC", "Songti SC", serif',
-      secondary: '"Noto Sans SC", "PingFang SC", sans-serif',
-      mono: '"JetBrains Mono", monospace',
+      primary: 'Inter, "PingFang SC", sans-serif',
+      secondary: 'Inter, "PingFang SC", sans-serif',
+      mono: '"JetBrains Mono", "SFMono-Regular", monospace',
     },
     fontSize: {
       xs: '0.75rem',
@@ -100,7 +92,7 @@ export const tokens = {
     md: '0 4px 6px rgba(0, 0, 0, 0.1)',
     lg: '0 10px 15px rgba(0, 0, 0, 0.1)',
     xl: '0 20px 25px rgba(0, 0, 0, 0.15)',
-    glow: '0 0 20px rgba(255, 200, 100, 0.5)',
+    glow: '0 0 20px rgba(34, 211, 238, 0.28)',
     inner: 'inset 0 2px 4px rgba(0, 0, 0, 0.1)',
   },
   animation: {

@@ -1,14 +1,18 @@
 {
-  "name": "history3d-learning-platform",
+  "name": "web-lab-studio",
   "version": "1.0.0",
-  "description": "酷炫的3D历史故事学习展示网站",
+  "description": "Web3D and mobile UI research studio",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "create:client": "node scripts/create-client.mjs",
+    "create:module": "node scripts/create-module.mjs",
+    "deploy:server": "bash scripts/deploy-server.sh",
     "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "test": "vitest",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "test:ui": "vitest --ui"
   },
   "dependencies": {
@@ -21,9 +25,9 @@
     "gsap": "^3.12.0",
     "howler": "^2.2.4",
     "leva": "^0.9.35",
+    "postprocessing": "^6.38.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.21.0",
     "tailwind-merge": "^2.2.0",
     "three": "^0.160.0",
     "zustand": "^4.4.0"

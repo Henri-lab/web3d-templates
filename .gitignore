@@ -1,2 +1,8 @@
 node_modules
 react-source
+dist
+coverage
+.DS_Store
+*.local
+projects/*
+!projects/README.md

@@ -1,0 +1,120 @@
+.studio-root {
+  display: grid;
+  grid-template-rows: 38px minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #080a10;
+}
+
+.studio-nav {
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 11px;
+  border-bottom: 1px solid #1e222c;
+  background: #090b11;
+}
+
+.studio-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 166px;
+  color: #656d7b;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.studio-brand-mark {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid #3f4552;
+  border-radius: 6px;
+  color: #a5b4fc;
+  font-size: 7px;
+  letter-spacing: -0.02em;
+}
+
+.studio-workspaces {
+  display: flex;
+  align-self: stretch;
+  gap: 3px;
+}
+
+.studio-workspaces button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #666e7c;
+  cursor: pointer;
+}
+
+.studio-workspaces button:hover {
+  background: #10131b;
+  color: #d4d4d8;
+}
+
+.studio-workspaces .studio-workspace-active {
+  border-bottom-color: #818cf8;
+  background: #0e1119;
+  color: #eef2ff;
+}
+
+.studio-workspace-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.studio-workspace-copy strong {
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.studio-workspace-copy small {
+  color: #4f5664;
+  font-size: 6px;
+  letter-spacing: 0.08em;
+}
+
+.studio-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: #4e5664;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 7px;
+  letter-spacing: 0.08em;
+}
+
+.studio-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 7px rgba(74, 222, 128, 0.65);
+}
+
+.studio-content {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.studio-content > * {
+  width: 100%;
+  height: 100%;
+}
